@@ -1,0 +1,20 @@
+[Unit]
+Description=Escolhify
+After=network.target
+
+[Service]
+# Mantenha o usuário que possui as permissões (dev é comum, mas garanta que ele exista)
+User=root
+# Defina o diretório de trabalho onde o app.py e o .venv estão
+WorkingDirectory=/root/python-escolhify-demo-unicamp
+
+# A linha crucial:
+# Apontamos para o executável 'uv' DENTRO do seu ambiente virtual (.venv/bin/uv)
+# E passamos o resto do comando como argumentos.
+ExecStart=/root/python-escolhify-demo-unicamp/.venv/bin/uv run chainlit run app.py
+
+# Reinicia o serviço sempre que ele falhar
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
